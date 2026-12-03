@@ -1,0 +1,15 @@
+{
+  "roles": [
+    { "id": "founder", "name": "Founder", "decides": ["strategy", "budget", "finance-gate"], "approves": ["finance-live", "methodology-change"] },
+    { "id": "editor-in-chief", "name": "Editor in chief", "decides": ["archive", "magazine"], "approves": ["mark-verified", "publish-article"] },
+    { "id": "data-lead", "name": "Data lead", "decides": ["chart-method", "data-licensing"], "approves": ["publish-chart", "import-signals"] },
+    { "id": "legal-counsel", "name": "Legal counsel (external)", "decides": [], "approves": ["data-licence", "consent-forms", "finance-live"] }
+  ],
+  "rules": [
+    { "action": "mark-verified", "requires": ["editor-in-chief"], "check": "pnpm data:validate passes and 2 independent outlets are cited" },
+    { "action": "publish-chart", "requires": ["data-lead", "editor-in-chief"], "check": "Preview has no errors, no synthetic rows, confidence shown, second person has looked" },
+    { "action": "methodology-change", "requires": ["founder", "data-lead"], "check": "Decision record written, new methodology version, old charts untouched" },
+    { "action": "finance-live", "requires": ["founder", "legal-counsel"], "check": "Gate G3 passed in `pnpm os:status`" }
+  ],
+  "firewall": "Nobody who sets chart rankings or editorial coverage may be paid, or hold a position, tied to an artist's finance outcome."
+}

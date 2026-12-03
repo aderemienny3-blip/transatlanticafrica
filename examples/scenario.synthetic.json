@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "artist": "Synthetic Artist (example only)",
+  "advanceUsd": 5000,
+  "termMonths": 24,
+  "recoupShare": 0.35,
+  "recoupMultiple": 1.25,
+  "income": {
+    "streaming": { "mean": 400, "vol": 0.35, "growth": 0.01 },
+    "shows": { "mean": 900, "vol": 0.6, "growth": 0.0, "localShare": 0.8 },
+    "brands": { "mean": 300, "vol": 0.9, "growth": 0.0, "localShare": 0.8 }
+  },
+  "shockProbMonthly": 0.02,
+  "shockSeverity": [0.5, 0.9],
+  "fx": { "annualDepreciation": 0.12, "monthlyVol": 0.04, "localShare": 0.5 },
+  "collectionEfficiency": 0.85,
+  "dataConfidence": 0.6,
+  "confidenceHaircut": 0.4
+}

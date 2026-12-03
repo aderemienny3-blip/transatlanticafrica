@@ -1,0 +1,39 @@
+name: Data quality
+
+on:
+  pull_request:
+    paths: ['data/**', 'scripts/**']
+  push:
+    branches: [main]
+    paths: ['data/**', 'scripts/**']
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC: weekly dead-link check
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate data against the sourcing rules
+        run: node scripts/validate-data.mjs
+
+  links:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every source URL still loads
+        run: node scripts/check-links.mjs
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.json

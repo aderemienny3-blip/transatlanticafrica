@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "annualCostRate": 0.04,
+  "macro": {
+    "shockProbMonthly": 0.05,
+    "incomeSeverity": [
+      0.3,
+      0.6
+    ],
+    "fxJumpSeverity": [
+      0.2,
+      0.45
+    ],
+    "durationMonths": [
+      4,
+      14
+    ]
+  },
+  "portfolio": {
+    "count": 20,
+    "advanceSpread": 0.4,
+    "incomeSpread": 0.7,
+    "template": {
+      "advanceUsd": 5000,
+      "termMonths": 24,
+      "recoupShare": 0.35,
+      "recoupMultiple": 1.25,
+      "income": {
+        "streaming": {
+          "mean": 400,
+          "vol": 0.35,
+          "growth": 0.01
+        },
+        "shows": {
+          "mean": 900,
+          "vol": 0.6,
+          "growth": 0,
+          "localShare": 0.8
+        },
+        "brands": {
+          "mean": 300,
+          "vol": 0.9,
+          "growth": 0,
+          "localShare": 0.8
+        }
+      },
+      "shockProbMonthly": 0.04,
+      "shockSeverity": [
+        0.5,
+        0.9
+      ],
+      "fx": {
+        "annualDepreciation": 0.2,
+        "monthlyVol": 0.04,
+        "localShare": 0.5
+      },
+      "collectionEfficiency": 0.65,
+      "dataConfidence": 0.4,
+      "confidenceHaircut": 0.4
+    }
+  },
+  "_note": "Stress case: harsher shocks, weaker collections and a falling currency. Compare with fund.synthetic.json."
+}

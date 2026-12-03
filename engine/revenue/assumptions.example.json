@@ -1,0 +1,162 @@
+{
+  "_note": "ILLUSTRATIVE ASSUMPTIONS ONLY. Replace every number with what you learn from real conversations with buyers. Years 1 and 2 earn almost nothing from customers: that is the build phase. Costs here exclude taxes, founder pay and legal fees. Nothing here is a forecast.",
+  "years": 5,
+  "currency": "USD",
+  "streams": [
+    {
+      "name": "Sponsorship",
+      "startYear": 3,
+      "units": {
+        "low": 2,
+        "base": 4,
+        "high": 8
+      },
+      "unitGrowth": {
+        "low": 0.15,
+        "base": 0.4,
+        "high": 0.8
+      },
+      "price": {
+        "low": 5000,
+        "base": 12000,
+        "high": 25000
+      },
+      "priceGrowth": 0.05
+    },
+    {
+      "name": "Chart and data licensing",
+      "startYear": 3,
+      "units": {
+        "low": 4,
+        "base": 12,
+        "high": 25
+      },
+      "unitGrowth": {
+        "low": 0.2,
+        "base": 0.5,
+        "high": 0.9
+      },
+      "price": {
+        "low": 2000,
+        "base": 5000,
+        "high": 10000
+      },
+      "priceGrowth": 0.05
+    },
+    {
+      "name": "Artist and manager subscriptions",
+      "startYear": 3,
+      "units": {
+        "low": 300,
+        "base": 900,
+        "high": 2000
+      },
+      "unitGrowth": {
+        "low": 0.3,
+        "base": 0.6,
+        "high": 1.0
+      },
+      "price": {
+        "low": 60,
+        "base": 90,
+        "high": 120
+      },
+      "priceGrowth": 0.03
+    },
+    {
+      "name": "Magazine memberships",
+      "startYear": 3,
+      "units": {
+        "low": 500,
+        "base": 1500,
+        "high": 3000
+      },
+      "unitGrowth": {
+        "low": 0.25,
+        "base": 0.5,
+        "high": 0.9
+      },
+      "price": {
+        "low": 30,
+        "base": 45,
+        "high": 60
+      },
+      "priceGrowth": 0.03
+    },
+    {
+      "name": "Events and partnerships",
+      "startYear": 4,
+      "units": {
+        "low": 0,
+        "base": 2,
+        "high": 4
+      },
+      "unitGrowth": {
+        "low": 0,
+        "base": 0.4,
+        "high": 0.8
+      },
+      "price": {
+        "low": 0,
+        "base": 15000,
+        "high": 25000
+      },
+      "priceGrowth": 0.05
+    }
+  ],
+  "grantsByYear": {
+    "low": [
+      20000,
+      20000,
+      0,
+      0,
+      0
+    ],
+    "base": [
+      40000,
+      50000,
+      30000,
+      0,
+      0
+    ],
+    "high": [
+      150000,
+      100000,
+      50000,
+      0,
+      0
+    ]
+  },
+  "costs": {
+    "headcountByYear": {
+      "low": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "base": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "high": [
+        2,
+        3,
+        5,
+        8,
+        12
+      ]
+    },
+    "costPerHead": 24000,
+    "infraAndOtherPerYear": {
+      "low": 6000,
+      "base": 12000,
+      "high": 30000
+    },
+    "infraGrowth": 0.2
+  }
+}

@@ -1,0 +1,143 @@
+/* GTA-style HUD for Transatlantic Africa.
+   Import once (app/layout.tsx):  import '@/components/gta/gta-hud.css'
+   Everything is prefixed gta- so it won't collide with your existing styles.
+   Retheme by overriding the variables below. */
+
+:root {
+  --gta-accent: #d5ff00;       /* matches --primary in app/globals.css */
+  --gta-accent-ink: #10120f;
+  --gta-bg: #10120f;
+  --gta-panel: #171916;        /* --card */
+  --gta-line: #2b2d28;         /* --border */
+  --gta-text: #f0efe8;
+  --gta-dim: #95978d;          /* --muted-foreground, 6.2:1 on the panel, passes WCAG AA */
+  --gta-amber: #ffb224;        /* research in progress */
+  --gta-lock: #6b7260;         /* locked / unexplored */
+  --gta-font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ---------- shared panel look: angled corners, mono caps ---------- */
+.gta-panel {
+  position: relative;
+  background: var(--gta-panel);
+  border: 1px solid var(--gta-line);
+  color: var(--gta-text);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.gta-label {
+  font-family: var(--gta-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gta-dim);
+}
+
+/* ---------- atlas completion HUD (the GTA "completion %" screen) ---------- */
+.gta-completion { padding: 18px 20px; display: grid; gap: 14px; }
+.gta-completion__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gta-completion__pct { font-family: var(--gta-font-mono); font-size: 40px; line-height: 1; color: var(--gta-accent); }
+.gta-completion__pct small { font-size: 16px; color: var(--gta-dim); margin-left: 2px; }
+
+.gta-meter {
+  height: 10px;
+  background: var(--gta-bg);
+  border: 1px solid var(--gta-line);
+  overflow: hidden;
+}
+.gta-meter__fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--gta-accent) 0 8px, transparent 8px 10px); /* segmented bar */
+  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gta-completion__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gta-stat { display: grid; gap: 2px; }
+.gta-stat__value { font-family: var(--gta-font-mono); font-size: 22px; color: var(--gta-text); }
+.gta-completion__rule { margin: 0; font-size: 12px; line-height: 1.4; color: var(--gta-dim); }
+
+/* ---------- district banner (the zone name that slides in when you enter an area) ---------- */
+.gta-district {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  padding: 10px 18px 12px 14px;
+  border-left: 3px solid var(--gta-accent);
+  background: linear-gradient(90deg, rgba(16, 18, 15, 0.92), rgba(16, 18, 15, 0));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.gta-district.is-visible { opacity: 1; transform: none; }
+.gta-district__country { font-family: var(--gta-font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gta-dim); }
+.gta-district__city { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gta-text); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6); }
+.gta-district__state { font-family: var(--gta-font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gta-accent); }
+.gta-district--in-progress { border-left-color: var(--gta-amber); }
+.gta-district--in-progress .gta-district__state { color: var(--gta-amber); }
+.gta-district--locked { border-left-color: var(--gta-lock); }
+.gta-district--locked .gta-district__state { color: var(--gta-dim); }
+
+/* ---------- locked area panel (fog of war: honest empty state) ---------- */
+.gta-locked { padding: 22px; display: grid; gap: 14px; border-style: dashed; }
+.gta-locked__title { margin: 0; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+.gta-locked__tag { display: inline-flex; align-items: center; gap: 8px; color: var(--gta-dim); }
+.gta-locked__tag::before { content: ''; width: 10px; height: 10px; border: 2px solid currentColor; display: inline-block; }
+.gta-locked--in-progress .gta-locked__tag { color: var(--gta-amber); }
+.gta-locked__text { margin: 0; color: var(--gta-dim); line-height: 1.5; max-width: 46ch; }
+.gta-button {
+  display: inline-block;
+  justify-self: start;
+  padding: 10px 16px;
+  background: var(--gta-accent);
+  color: var(--gta-accent-ink);
+  font-family: var(--gta-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.gta-button:hover { filter: brightness(1.08); }
+.gta-button:focus-visible, .gta-marker:focus-visible { outline: 2px solid var(--gta-text); outline-offset: 3px; }
+
+/* ---------- status badge ---------- */
+.gta-badge { display: inline-block; padding: 2px 8px; font-family: var(--gta-font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid currentColor; }
+.gta-badge--verified { color: var(--gta-accent); }
+.gta-badge--draft { color: var(--gta-amber); }
+
+/* ---------- hooks into your existing .city-marker / .marker-dot pins ----------
+   Put data-gta-marker={city.state} on the .city-marker button. No other change needed. */
+.city-marker[data-gta-marker='in-progress'] .marker-dot { background: transparent; border: 2px dashed var(--gta-amber); box-shadow: 0 0 10px var(--gta-amber); }
+.city-marker[data-gta-marker='in-progress'] .marker-label { color: var(--gta-amber); }
+.city-marker[data-gta-marker='locked'] .marker-dot { background: transparent; border: 2px solid var(--gta-lock); border-radius: 2px; box-shadow: none; }
+.city-marker[data-gta-marker='locked'] .marker-label { color: var(--gta-lock); }
+.city-marker[data-gta-marker] { filter: none; animation: none; }
+.city-marker[data-gta-marker='locked'] { opacity: 0.7; }
+
+/* ---------- source level stars (wanted-level style: more outlets = more stars) ---------- */
+.gta-stars { display: inline-flex; align-items: center; gap: 8px; }
+.gta-stars__row { display: inline-flex; gap: 3px; }
+.gta-star { width: 13px; height: 13px; background: var(--gta-line); clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); }
+.gta-star.is-on { background: var(--gta-accent); }
+
+/* ---------- map markers: works on any element or SVG node with data-gta-marker ---------- */
+.gta-marker { cursor: pointer; }
+[data-gta-marker='documented'] { filter: drop-shadow(0 0 6px var(--gta-accent)); animation: gta-pulse 2.2s ease-in-out infinite; }
+[data-gta-marker='in-progress'] { opacity: 0.9; filter: drop-shadow(0 0 4px var(--gta-amber)); }
+[data-gta-marker='locked'] { opacity: 0.45; filter: grayscale(1); }
+.gta-marker__dot { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--gta-accent); border: 2px solid var(--gta-bg); }
+[data-gta-marker='in-progress'] .gta-marker__dot { background: transparent; border: 2px dashed var(--gta-amber); }
+[data-gta-marker='locked'] .gta-marker__dot { background: transparent; border: 2px solid var(--gta-lock); border-radius: 2px; }
+@keyframes gta-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-gta-marker='documented'] { animation: none; }
+  .gta-district, .gta-meter__fill { transition: none; }
+  .gta-district { transform: none; }
+}
+@media (max-width: 640px) {
+  .gta-completion__grid { grid-template-columns: 1fr 1fr; }
+  .gta-district { left: 8px; bottom: 8px; }
+}

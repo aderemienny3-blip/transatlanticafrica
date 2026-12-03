@@ -1,0 +1,10 @@
+{
+  "risks": [
+    { "id": "R1", "title": "Unsourced or wrong claim published", "impact": 4, "likelihood": 3, "owner": "editor-in-chief", "mitigation": "Validator blocks unsourced entries; quarantine script; two-source rule.", "reviewBy": "2027-01-15" },
+    { "id": "R2", "title": "Chart manipulation by streams or botting", "impact": 5, "likelihood": 3, "owner": "data-lead", "mitigation": "Spike and repeat-value flags, confidence scores, unranked below threshold, permanent history.", "reviewBy": "2027-01-15" },
+    { "id": "R3", "title": "Artist finance triggers regulation before legal clearance", "impact": 5, "likelihood": 2, "owner": "founder", "mitigation": "finance.liveEnabled stays false; `os:check` fails if enabled before Gate G3.", "reviewBy": "2027-01-15" },
+    { "id": "R4", "title": "No access to real signal data", "impact": 4, "likelihood": 4, "owner": "data-lead", "mitigation": "Ask artists and managers for official exports with consent; start with press and shows.", "reviewBy": "2027-01-15" },
+    { "id": "R5", "title": "Single point of failure: one person does everything", "impact": 4, "likelihood": 4, "owner": "founder", "mitigation": "Documented processes in this OS; recruit an editor and a data contributor.", "reviewBy": "2027-01-15" },
+    { "id": "R6", "title": "Platform dependency (Vercel, Neon, Substack)", "impact": 3, "likelihood": 2, "owner": "founder", "mitigation": "All content in git; database migrations in repo; Substack list exported monthly.", "reviewBy": "2027-01-15" }
+  ]
+}
