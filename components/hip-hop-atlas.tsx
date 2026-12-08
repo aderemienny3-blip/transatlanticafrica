@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { AttributionControl, GeoJSONSource, getVersion, LngLatBounds, Map as MapLibreMap, Marker, setWorkerUrl } from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
-import { ArrowDownRight, ArrowUpRight, AudioLines, ChevronDown, Compass, Disc3, Globe2, Layers3, MapPin, Minus, Plus, Radio, Search, SlidersHorizontal, Volume2 } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, ChevronDown, Compass, Disc3, Globe2, Layers3, MapPin, Minus, Plus, Radio, Search, SlidersHorizontal, Volume2 } from "lucide-react"
+import Link from "next/link"
 import sceneRecords from "@/data/scenes.json"
 import artistRecords from "@/data/artists.json"
 import timelineRecords from "@/data/timeline.json"
 import diasporaRecords from "@/data/diaspora.json"
 import { SiteFooter } from "@/components/site-footer"
+import { SiteNav } from "@/components/site-nav"
 import { SubstackSubscribe } from "@/components/substack-subscribe"
 
 type Language = "All" | "Francophone" | "Anglophone" | "Lusophone"
@@ -378,10 +380,7 @@ export function HipHopAtlas() {
   }
 
   return <main className="atlas-shell" style={{ "--accent": accent } as React.CSSProperties}>
-    <header className="topbar"><a className="brand" href="#top" aria-label="Transatlantic Africa home"><span className="brand-mark"><AudioLines size={18} /></span><span>TRANSATLANTIC<br className="brand-break" /><span className="brand-soft"> AFRICA</span></span><span className="brand-period">.</span></a>
-      <nav className="main-nav" aria-label="Main navigation"><a className="nav-active" href="#atlas">{french ? "L’ATLAS" : "THE ATLAS"}</a><a href="#artists">{french ? "ARTISTES" : "ARTISTS"}</a><a href="#sounds">{french ? "LES SONS" : "SOUNDS"}</a><a href="/journal">JOURNAL</a><a href="/about-method">{french ? "MÉTHODE" : "ABOUT & METHOD"}</a></nav>
-      <div className="top-actions"><button className="language-switch" onClick={() => setInterfaceLanguage(french ? "en" : "fr")} aria-label="Switch interface language"><Globe2 size={14} /> {french ? "FR" : "EN"}<ChevronDown size={12} /></button><button className="submit-button">{french ? "PROPOSER UN ARTISTE" : "SUBMIT AN ARTIST"}<ArrowUpRight size={13} /></button></div>
-    </header>
+    <SiteNav french={french} actions={<button type="button" className="language-switch" onClick={() => setInterfaceLanguage(french ? "en" : "fr")} aria-label="Switch interface language"><Globe2 size={14} /> {french ? "FR" : "EN"}<ChevronDown size={12} /></button>} />
     <section className="intro-row" id="top"><div className="intro-copy"><div className="kicker"><span className="live-dot" /> {french ? "UN ATLAS VIVANT DES CULTURES HIP-HOP" : "A LIVING ATLAS OF HIP-HOP CULTURE"}</div><h1>{french ? <>Le hip-hop<br /><em>sans frontières.</em></> : <>Across the ocean,<br /><em>back to the source.</em></>}</h1><p>{french ? "Du Bronx à Dakar, des rythmes et des idées traversent l’Atlantique dans les deux sens." : "From the Bronx to Dakar and back, hip-hop carries rhythms, stories, and influence in both directions."}</p>
       <div className="intro-foot"><span className="intro-stat"><strong>{formatCount(documentedCityCount)}</strong><small>CITIES DOCUMENTED</small></span><span className="foot-divider" /><span className="intro-stat"><strong>{formatCount(verifiedArtistCount)}</strong><small>VERIFIED ARTISTS</small></span><span className="foot-divider" /><span className="intro-stat"><strong>{formatCount(sourceCitationCount)}</strong><small>SOURCES CITED</small></span></div></div>
       <div className="intro-side"><div className="chapter-label">01 <span>—</span> A TWO-WAY EXCHANGE</div><p>Different origins.<br />One shared frequency.</p><span className="side-coordinate">AFRICA ↔ ATLANTIC</span><ArrowDownRight className="side-arrow" size={18} /></div>
@@ -405,5 +404,10 @@ export function HipHopAtlas() {
       <SubstackSubscribe title="Subscribe to Transatlantic West Africa on Substack" className="substack-embed-newsletter" />
     </section>
     <SiteFooter />
+    <nav className="legal-nav" aria-label="Standards and corrections">
+      <Link href="/standards">STANDARDS</Link>
+      <Link href="/corrections">CORRECTIONS</Link>
+      <Link href="/takedown">REPORT A PROBLEM</Link>
+    </nav>
   </main>
 }
