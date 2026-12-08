@@ -3,8 +3,21 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://transatlanticafrica.vercel.app'),
   title: 'Transatlantic Africa | A Living Hip-Hop Atlas',
   description: 'A source-led atlas documenting hip-hop across Africa and its two-way exchange with the wider Atlantic world.',
+  openGraph: {
+    title: 'Transatlantic Africa | A Living Hip-Hop Atlas',
+    description: 'A source-led atlas documenting hip-hop across Africa and its two-way exchange with the wider Atlantic world.',
+    siteName: 'Transatlantic Africa',
+    url: '/',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Transatlantic Africa | A Living Hip-Hop Atlas',
+    description: 'A source-led atlas documenting hip-hop across Africa and its two-way exchange with the wider Atlantic world.',
+  },
   generator: 'Transatlantic Africa',
   icons: {
     icon: [
@@ -43,7 +56,8 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased">
-        {children}
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <div id="main-content" tabIndex={-1}>{children}</div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
