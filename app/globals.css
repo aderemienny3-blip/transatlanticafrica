@@ -259,3 +259,7 @@ a { color: inherit; text-decoration: none; }
 .chart-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; border: 1px dashed #373932; }
 .chart-empty h2 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.03em; font-weight: 600; }
 .chart-empty p { margin: 0; max-width: 56ch; color: #a4a69d; font-size: 14px; line-height: 1.7; }
+.status-page-wide { max-width: 1040px; justify-content: flex-start; padding-top: 96px; }
+.skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; width: 100%; }
+.skeleton-card { aspect-ratio: 16 / 10; border: 1px solid #2b2d28; background: #1a1c17; animation: skeleton-pulse 1.4s ease-in-out infinite; }
+@keyframes skeleton-pulse { 50% { opacity: .45; } }
