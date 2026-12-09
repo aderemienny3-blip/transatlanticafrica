@@ -3,7 +3,7 @@ import { PageShell, fmtDate } from "@/components/backend/PageShell"
 import { db } from "@/server/db"
 import { getPublished, listPublished } from "@/server/services/articles"
 
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 export const metadata = { title: "Magazine | Transatlantic Africa", description: "Sourced reporting and essays on Hip-Hop across Africa and the Atlantic. Every article is cited and reviewed by a second editor." }
 
 type ArticleSummary = {
