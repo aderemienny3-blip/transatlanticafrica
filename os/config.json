@@ -1,0 +1,67 @@
+{
+  "name": "Transatlantic Africa",
+  "mission": "Build the most trusted record of Hip-Hop in Africa and the Atlantic diaspora, and turn that trust into a chart, a media business and a data business.",
+  "principles": [
+    "No claim without a source. If it is not sourced it is labelled \"Needs verification\" or it is not shown.",
+    "Verified means two independent outlets. Streaming links and maps do not count.",
+    "No invented or mock data, anywhere, ever. An empty state is better than a made-up number.",
+    "Published charts are permanent. Corrections are new methodology versions, never edits.",
+    "Editorial independence: the finance side never touches rankings, coverage or the archive.",
+    "Artists are partners: consent in writing before any artist data is used beyond public sources.",
+    "Ship small, ship often, and write down the decision."
+  ],
+  "units": [
+    { "id": "archive", "name": "Archive", "purpose": "Sourced record of artists, scenes, timeline and diaspora links.", "owner": "editor-in-chief" },
+    { "id": "charts", "name": "Charts", "purpose": "Transparent monthly chart with confidence ratings.", "owner": "data-lead" },
+    { "id": "media", "name": "Magazine and video", "purpose": "Editorial, exclusive video and live features.", "owner": "editor-in-chief" },
+    { "id": "data", "name": "Data business", "purpose": "Licensed, consented data and insight for labels, brands and platforms.", "owner": "data-lead" },
+    { "id": "finance", "name": "Artist finance", "purpose": "Consent-gated advances. Simulation only until the legal gate passes.", "owner": "founder" }
+  ],
+  "finance": { "liveEnabled": false },
+  "cadence": [
+    { "every": "daily", "name": "Triage", "do": ["Review new submissions in /admin", "Check `pnpm os:status` for blocked items"] },
+    { "every": "weekly", "day": 1, "name": "Weekly review", "do": ["pnpm os:review", "Pick the top 3 priorities from the review", "Merge reviewed data PRs"] },
+    { "every": "monthly", "day": 1, "name": "Chart close", "do": ["Collect signals with permission", "Import CSV in /admin", "Preview, then publish the chart", "Publish the methodology note if anything changed"] },
+    { "every": "quarterly", "month": [1, 4, 7, 10], "day": 1, "name": "Strategy and risk review", "do": ["Re-score every risk", "Review stage gates", "Write a decision record for any change of direction"] }
+  ],
+  "gates": [
+    {
+      "id": "G0", "name": "Credible archive", "requires": [],
+      "why": "Nobody trusts a chart from an archive that is thin or sloppy.",
+      "criteria": [
+        { "text": "At least 5 documented cities", "metric": "archive.cities.documented", "op": ">=", "value": 5 },
+        { "text": "At least 25 verified artists", "metric": "archive.artists.verified", "op": ">=", "value": 25 },
+        { "text": "No artist marked verified that fails the two-source rule", "metric": "archive.artists.failing", "op": "<=", "value": 0 },
+        { "text": "At least 60 sources cited", "metric": "archive.sources", "op": ">=", "value": 60 }
+      ]
+    },
+    {
+      "id": "G1", "name": "First real chart", "requires": ["G0"],
+      "why": "The chart is the product people return to.",
+      "criteria": [
+        { "text": "At least 1 real chart published", "metric": "chart.published.count", "op": ">=", "value": 1 },
+        { "text": "No synthetic data on the live chart", "metric": "chart.live.synthetic", "op": "<=", "value": 0 },
+        { "text": "Written permission to use the signal data", "attest": "signal-data-rights", "maxAgeMonths": 12 }
+      ]
+    },
+    {
+      "id": "G2", "name": "Data product", "requires": ["G1"],
+      "why": "Revenue starts when buyers rely on the data.",
+      "criteria": [
+        { "text": "6 consecutive monthly charts published", "metric": "chart.published.consecutive", "op": ">=", "value": 6 },
+        { "text": "Data licence template reviewed by a lawyer", "attest": "data-licence-reviewed", "maxAgeMonths": 12 },
+        { "text": "3 buyer conversations held and noted", "attest": "buyer-conversations", "maxAgeMonths": 6 }
+      ]
+    },
+    {
+      "id": "G3", "name": "Artist finance (live)", "requires": ["G2"],
+      "why": "Lending or investing touches regulated activity. Simulation only until every item here is true.",
+      "criteria": [
+        { "text": "Securities and lending legal opinion received", "attest": "legal-opinion-finance", "maxAgeMonths": 12 },
+        { "text": "Consent and licence forms reviewed by a lawyer", "attest": "consent-forms-reviewed", "maxAgeMonths": 12 },
+        { "text": "Firewall between editorial and finance verified by an independent review", "attest": "firewall-audit", "maxAgeMonths": 12 },
+        { "text": "Regulator position documented for each launch country", "attest": "regulator-position", "maxAgeMonths": 12 }
+      ]
+    }
+  ]
+}

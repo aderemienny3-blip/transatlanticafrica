@@ -1,0 +1,70 @@
+/* Styles for the chart page. Uses your theme colours and falls back to them if the GTA kit isn't installed. */
+.chart-board {
+  --c-accent: var(--gta-accent, #d5ff00);
+  --c-panel: var(--gta-panel, #171916);
+  --c-line: var(--gta-line, #2b2d28);
+  --c-text: var(--gta-text, #f0efe8);
+  --c-dim: var(--gta-dim, #95978d);
+  --c-amber: var(--gta-amber, #ffb224);
+  color: var(--c-text);
+  display: grid;
+  gap: 28px;
+  font-family: 'DM Mono', ui-monospace, monospace;
+}
+.chart-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chart-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-dim); }
+.chart-dim { color: var(--c-dim); line-height: 1.6; font-size: 12px; max-width: 70ch; }
+.chart-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; font-size: 11px; letter-spacing: 0.12em; color: var(--c-dim); }
+
+.chart-banner { margin: 0; padding: 12px 14px; font-size: 12px; letter-spacing: 0.06em; border: 1px solid var(--c-amber); color: var(--c-amber); background: rgba(255, 178, 36, 0.08); }
+
+.chart-empty { padding: 28px; display: grid; gap: 12px; border: 1px dashed var(--c-line); background: var(--c-panel); }
+.chart-empty h2 { margin: 0; font-family: 'Manrope', sans-serif; font-size: 26px; letter-spacing: -0.03em; }
+.chart-empty p { margin: 0; line-height: 1.6; font-size: 13px; }
+
+.chart-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.chart-table th { text-align: left; padding: 10px 8px; font-weight: 400; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-dim); border-bottom: 1px solid var(--c-line); }
+.chart-table td { padding: 14px 8px; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+.chart-rank { font-size: 22px; width: 52px; color: var(--c-dim); }
+.chart-row--top .chart-rank { color: var(--c-accent); }
+.chart-move { font-size: 11px; white-space: nowrap; }
+.chart-move--up { color: var(--c-accent); }
+.chart-move--down { color: #ff7657; }
+.chart-move--new { color: var(--c-amber); }
+.chart-move--none { color: var(--c-dim); }
+
+.chart-table summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.chart-table summary::-webkit-details-marker { display: none; }
+.chart-table summary:focus-visible { outline: 2px solid var(--c-text); outline-offset: 4px; }
+.chart-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; }
+.chart-place { color: var(--c-dim); font-size: 11px; letter-spacing: 0.06em; }
+.chart-badge { padding: 2px 7px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--c-line); color: var(--c-dim); }
+.chart-badge--review { color: var(--c-amber); border-color: var(--c-amber); }
+
+.chart-breakdown { margin: 14px 0 4px; display: grid; gap: 10px; max-width: 560px; }
+.chart-breakdown > div { display: grid; grid-template-columns: 1fr 180px; gap: 12px; align-items: center; }
+.chart-breakdown dt { font-size: 12px; }
+.chart-breakdown dt small { display: block; color: var(--c-dim); font-size: 11px; line-height: 1.4; }
+.chart-breakdown dd { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+
+.chart-bar { display: inline-block; flex: 1; min-width: 60px; height: 8px; border: 1px solid var(--c-line); background: #10120f; overflow: hidden; }
+.chart-bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--c-accent) 0 6px, transparent 6px 8px); }
+.chart-score { min-width: 150px; }
+.chart-score .chart-bar { display: block; margin-bottom: 6px; }
+.chart-score strong { font-size: 15px; }
+
+.chart-conf { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.chart-conf--high { color: var(--c-accent); }
+.chart-conf--medium { color: var(--c-amber); }
+.chart-conf--low { color: #ff7657; }
+
+.chart-method { border-top: 1px solid var(--c-line); padding-top: 24px; display: grid; gap: 12px; }
+.chart-method h2 { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.chart-method p, .chart-method li { font-size: 13px; line-height: 1.7; margin: 0; max-width: 70ch; }
+.chart-method ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+@media (max-width: 640px) {
+  .chart-table th:nth-child(5), .chart-table td:nth-child(5) { display: none; }
+  .chart-rank { font-size: 18px; width: 36px; }
+  .chart-breakdown > div { grid-template-columns: 1fr; }
+}

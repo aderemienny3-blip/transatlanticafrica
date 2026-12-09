@@ -1,0 +1,25 @@
+# Live ingest and playback server (MediaMTX). Streamers publish RTMP; viewers get HLS.
+# Every publish and read is checked by the website: see /api/live/auth.
+logLevel: info
+rtmp: yes
+rtmpAddress: :1935
+hls: yes
+hlsAddress: :8888
+hlsAlwaysRemux: no
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+hlsAllowOrigin: '*'
+rtsp: no
+webrtc: no
+srt: no
+api: no
+authMethod: http
+authHTTPAddress: ${LIVE_AUTH_URL}   # https://YOUR-SITE/api/live/auth?secret=YOUR_LIVE_AUTH_SECRET
+authHTTPExclude:
+  - action: api
+  - action: metrics
+  - action: pprof
+paths:
+  all_others:

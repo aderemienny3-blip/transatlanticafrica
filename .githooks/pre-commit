@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a commit when data breaks the sourcing rules.
+# Enable once with:  git config core.hooksPath .githooks
+node scripts/validate-data.mjs || {
+  printf '\nCommit blocked: fix the data errors above (or commit with --no-verify if you must).\n'
+  exit 1
+}

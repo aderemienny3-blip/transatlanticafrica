@@ -1,0 +1,4 @@
+{
+  "note": "Things only a human can confirm. Add with: pnpm os:attest <id> --by \"Name\" --evidence \"link or file\" --note \"...\". Each needs a person, a date and evidence.",
+  "attestations": []
+}

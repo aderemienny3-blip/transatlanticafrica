@@ -1,0 +1,28 @@
+{
+  "period": "2026-Q4",
+  "note": "Targets are goals. Actuals always come from real data files or the database; if a number is unavailable it shows as no data.",
+  "objectives": [
+    {
+      "id": "O1", "title": "Make the archive worth trusting", "unit": "archive",
+      "keyResults": [
+        { "id": "O1.1", "text": "Documented cities", "metric": "archive.cities.documented", "op": ">=", "target": 5 },
+        { "id": "O1.2", "text": "Verified artists", "metric": "archive.artists.verified", "op": ">=", "target": 25 },
+        { "id": "O1.3", "text": "Artists failing the two-source rule", "metric": "archive.artists.failing", "op": "<=", "target": 0 }
+      ]
+    },
+    {
+      "id": "O2", "title": "Publish the first real chart", "unit": "charts",
+      "keyResults": [
+        { "id": "O2.1", "text": "Real charts published", "metric": "chart.published.count", "op": ">=", "target": 1 },
+        { "id": "O2.2", "text": "Signal files collected with permission", "metric": "chart.signalFiles", "op": ">=", "target": 1 }
+      ]
+    },
+    {
+      "id": "O3", "title": "Build the community pipeline", "unit": "archive",
+      "keyResults": [
+        { "id": "O3.1", "text": "Public submissions received", "metric": "community.submissions.total", "op": ">=", "target": 50 },
+        { "id": "O3.2", "text": "Submissions waiting for review (keep low)", "metric": "community.submissions.pending", "op": "<=", "target": 10 }
+      ]
+    }
+  ]
+}

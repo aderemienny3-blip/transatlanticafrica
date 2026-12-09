@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "summary": "A rank of artists in the Transatlantic Africa archive, built from reach, momentum, live activity, press and how well the artist is documented. Every input is traceable to a source row.",
+  "weights": {
+    "reach": 0.4,
+    "momentum": 0.2,
+    "live": 0.15,
+    "press": 0.1,
+    "archive": 0.15
+  },
+  "platformWeights": {
+    "audiomack": 0.25,
+    "boomplay": 0.2,
+    "spotify": 0.2,
+    "youtube": 0.2,
+    "apple_music": 0.1,
+    "other": 0.05
+  },
+  "methodConfidence": {
+    "official_export": 1.0,
+    "api": 1.0,
+    "manual": 0.6,
+    "manual_no_evidence": 0.45,
+    "synthetic": 0.0,
+    "synthetic_allowed": 0.8
+  },
+  "integrity": {
+    "spikeGrowth": 4.0,
+    "spikeGrowthWithoutPeers": 10.0,
+    "spikeZ": 3.5,
+    "minPeersForZ": 5,
+    "spikeMomentumCap": 1.0,
+    "momentumFloor": -0.9,
+    "momentumCap": 3.0,
+    "staleDays": 45,
+    "staleFactor": 0.6,
+    "missingDateFactor": 0.8,
+    "repeatedValuesFactor": 0.7,
+    "repeatedValuesPeriods": 3
+  },
+  "confidence": {
+    "fullCoveragePlatforms": 3,
+    "noPriorPeriodFactor": 0.85,
+    "minToRank": 0.4
+  },
+  "archiveFullMarkOutlets": 5
+}

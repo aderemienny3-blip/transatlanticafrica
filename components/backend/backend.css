@@ -1,0 +1,23 @@
+.form-card{display:grid;gap:14px;max-width:640px;padding:22px;border:1px solid rgba(190,255,60,.25);background:rgba(10,12,8,.7)}
+.form-card label{display:grid;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.form-card input,.form-card textarea,.form-card select,.admin-box input,.admin-box textarea{width:100%;padding:10px 12px;font:inherit;font-size:14px;color:inherit;background:#0b0d09;border:1px solid rgba(255,255,255,.18);border-radius:2px;text-transform:none;letter-spacing:0}
+.form-card input:focus-visible,.form-card textarea:focus-visible,.form-card button:focus-visible,.admin-box :focus-visible{outline:2px solid #beff3c;outline-offset:2px}
+.form-card button,.admin-btn{padding:10px 16px;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:#0b0d09;background:#beff3c;border:0}
+.admin-btn.ghost{background:transparent;color:#beff3c;border:1px solid #beff3c}
+.form-card button[disabled]{opacity:.5;cursor:wait}
+.form-note{font-size:12px;opacity:.75;line-height:1.5}
+.form-ok{padding:12px;border:1px solid #beff3c;font-size:14px}
+.form-err{padding:12px;border:1px solid #ff6b5e;color:#ff9a90;font-size:13px;white-space:pre-wrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.admin-box{display:grid;gap:14px;margin-bottom:28px;padding:18px;border:1px solid rgba(255,255,255,.14)}
+.admin-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sub-item{padding:12px;border:1px solid rgba(255,255,255,.12);display:grid;gap:6px;font-size:13px}
+.sub-item a{color:#beff3c;word-break:break-all}
+.pill{display:inline-block;padding:2px 8px;font-size:11px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.08em}
+.admin-box pre{max-height:320px;overflow:auto;font-size:12px;padding:10px;background:#0b0d09}
+.prose{max-width:680px;line-height:1.7;font-size:16px}
+.prose h2{margin:28px 0 8px}
+.list-card{display:grid;gap:6px;padding:16px;border:1px solid rgba(255,255,255,.14);margin-bottom:12px}
+.list-card a{color:#beff3c}
+.empty{padding:18px;border:1px dashed rgba(255,255,255,.25);max-width:640px;line-height:1.6}
+.embed{aspect-ratio:16/9;width:100%;border:0;background:#000}

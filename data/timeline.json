@@ -5,7 +5,12 @@
     "city": "Dakar",
     "title": "Positive Black Soul forms in Dakar",
     "description": "The group’s profile records its creation in August 1989 by Didier Awadi and Doug E. Tee.",
-    "sources": [{ "title": "RFI Musique — Positive Black Soul", "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul" }],
+    "sources": [
+      {
+        "title": "RFI Musique — Positive Black Soul",
+        "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul"
+      }
+    ],
     "status": "verified",
     "lastChecked": "2026-11-14"
   },
@@ -15,7 +20,12 @@
     "city": "Dakar",
     "title": "Positive Black Soul opens MC Solaar’s first Dakar show",
     "description": "Positive Black Soul opened MC Solaar’s first Dakar show in October 1992.",
-    "sources": [{ "title": "RFI Musique — Positive Black Soul", "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul" }],
+    "sources": [
+      {
+        "title": "RFI Musique — Positive Black Soul",
+        "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul"
+      }
+    ],
     "status": "verified",
     "lastChecked": "2026-11-14"
   },
@@ -25,7 +35,12 @@
     "city": "Paris",
     "title": "Positive Black Soul performs in Paris",
     "description": "RFI documents the group’s Paris appearance at the Bataclan in 1993.",
-    "sources": [{ "title": "RFI Musique — Positive Black Soul", "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul" }],
+    "sources": [
+      {
+        "title": "RFI Musique — Positive Black Soul",
+        "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul"
+      }
+    ],
     "status": "verified",
     "lastChecked": "2026-11-14"
   },
@@ -35,18 +50,13 @@
     "city": "Dakar",
     "title": "Positive Black Soul releases Boul Falé",
     "description": "RFI records the cassette release of Boul Falé in 1994.",
-    "sources": [{ "title": "RFI Musique — Positive Black Soul", "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul" }],
+    "sources": [
+      {
+        "title": "RFI Musique — Positive Black Soul",
+        "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul"
+      }
+    ],
     "status": "verified",
-    "lastChecked": "2026-11-14"
-  },
-  {
-    "year": 1994,
-    "country": "Ghana",
-    "city": "Accra",
-    "title": "Reggie Rockstone returns to Ghana",
-    "description": "BBC coverage describes Rockstone’s return in 1994 and his role in popularizing hiplife.",
-    "sources": [],
-    "status": "draft",
     "lastChecked": "2026-11-14"
   },
   {
@@ -55,28 +65,13 @@
     "city": "Dakar",
     "title": "New York/Paris/Dakar receives international release",
     "description": "RFI documents the international release and the album’s collaboration with KRS-One.",
-    "sources": [{ "title": "RFI Musique — Positive Black Soul", "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul" }],
+    "sources": [
+      {
+        "title": "RFI Musique — Positive Black Soul",
+        "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul"
+      }
+    ],
     "status": "verified",
-    "lastChecked": "2026-11-14"
-  },
-  {
-    "year": 2010,
-    "country": "Nigeria",
-    "city": "Lagos",
-    "title": "Olamide releases Eni Duro",
-    "description": "The Guardian identifies Eni Duro as Olamide’s first hit, recorded mostly in Yoruba, and places it within the rise of indigenous-language rap from mainland Lagos.",
-    "sources": [],
-    "status": "draft",
-    "lastChecked": "2026-11-14"
-  },
-  {
-    "year": 2020,
-    "country": "South Africa",
-    "city": "Johannesburg",
-    "title": "Nasty C records Lost Files in Johannesburg",
-    "description": "OkayAfrica reports that Nasty C recorded the Lost Files EP from his Johannesburg home during the COVID-19 lockdown.",
-    "sources": [],
-    "status": "draft",
     "lastChecked": "2026-11-14"
   }
 ]

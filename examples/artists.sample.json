@@ -1,0 +1,183 @@
+[
+  {
+    "id": "sample-artist-a",
+    "name": "Sample Artist A",
+    "country": "Senegal",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-b",
+    "name": "Sample Artist B",
+    "country": "Nigeria",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-c",
+    "name": "Sample Artist C",
+    "country": "Ghana",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      },
+      {
+        "title": "Sample source 3",
+        "url": "https://example-outlet-3.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-d",
+    "name": "Sample Artist D",
+    "country": "South Africa",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      },
+      {
+        "title": "Sample source 3",
+        "url": "https://example-outlet-3.org/sample"
+      },
+      {
+        "title": "Sample source 4",
+        "url": "https://example-outlet-4.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-e",
+    "name": "Sample Artist E",
+    "country": "Kenya",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      },
+      {
+        "title": "Sample source 3",
+        "url": "https://example-outlet-3.org/sample"
+      },
+      {
+        "title": "Sample source 4",
+        "url": "https://example-outlet-4.org/sample"
+      },
+      {
+        "title": "Sample source 5",
+        "url": "https://example-outlet-5.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-f",
+    "name": "Sample Artist F",
+    "country": "Nigeria",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-g-spike",
+    "name": "Sample Artist G (spike)",
+    "country": "Senegal",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-h-copy-paste",
+    "name": "Sample Artist H (copy-paste)",
+    "country": "Ghana",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      },
+      {
+        "title": "Sample source 3",
+        "url": "https://example-outlet-3.org/sample"
+      }
+    ]
+  },
+  {
+    "id": "sample-artist-i-thin-data",
+    "name": "Sample Artist I (thin data)",
+    "country": "Kenya",
+    "city": "Sample City",
+    "status": "draft",
+    "sources": [
+      {
+        "title": "Sample source 1",
+        "url": "https://example-outlet-1.org/sample"
+      },
+      {
+        "title": "Sample source 2",
+        "url": "https://example-outlet-2.org/sample"
+      },
+      {
+        "title": "Sample source 3",
+        "url": "https://example-outlet-3.org/sample"
+      },
+      {
+        "title": "Sample source 4",
+        "url": "https://example-outlet-4.org/sample"
+      }
+    ]
+  }
+]
