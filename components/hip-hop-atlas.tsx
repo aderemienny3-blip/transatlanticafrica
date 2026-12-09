@@ -4,13 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { AttributionControl, GeoJSONSource, getVersion, LngLatBounds, Map as MapLibreMap, Marker, setWorkerUrl } from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
 import { ArrowDownRight, ArrowUpRight, ChevronDown, Compass, Disc3, Globe2, Layers3, MapPin, Minus, Plus, Radio, Search, SlidersHorizontal, Volume2 } from "lucide-react"
-import Link from "next/link"
 import sceneRecords from "@/data/scenes.json"
 import artistRecords from "@/data/artists.json"
 import timelineRecords from "@/data/timeline.json"
 import diasporaRecords from "@/data/diaspora.json"
 import { SiteFooter } from "@/components/site-footer"
-import { SiteNav } from "@/components/site-nav"
 import { SiteStats } from "@/components/site-stats"
 import { SubstackSubscribe } from "@/components/substack-subscribe"
 
@@ -378,13 +376,12 @@ export function HipHopAtlas({ entryCards }: { entryCards?: React.ReactNode }) {
   }
 
   return <main className="atlas-shell" style={{ "--accent": accent } as React.CSSProperties}>
-    <SiteNav french={french} actions={<button type="button" className="language-switch" onClick={() => setInterfaceLanguage(french ? "en" : "fr")} aria-label="Switch interface language"><Globe2 size={14} /> {french ? "FR" : "EN"}<ChevronDown size={12} /></button>} />
     <section className="intro-row" id="top"><div className="intro-copy"><div className="kicker"><span className="live-dot" /> {french ? "UN ATLAS VIVANT DES CULTURES HIP-HOP" : "A LIVING ATLAS OF HIP-HOP CULTURE"}</div><h1>{french ? <>Le hip-hop<br /><em>sans frontières.</em></> : <>Across the ocean,<br /><em>back to the source.</em></>}</h1><p>{french ? "Transatlantic Africa est un atlas sourcé des scènes hip-hop africaines et de leurs liens avec la diaspora, où chaque artiste et chaque ville cite ses sources." : "Transatlantic Africa is a source-led atlas of African hip-hop scenes and their links to the diaspora, where every artist and city cites its sources."}</p>
       <SiteStats /></div>
       <div className="intro-side"><div className="chapter-label">01 <span>—</span> A TWO-WAY EXCHANGE</div><p>Different origins.<br />One shared frequency.</p><span className="side-coordinate">AFRICA ↔ ATLANTIC</span><ArrowDownRight className="side-arrow" size={18} /></div>
     </section>
     {entryCards}
-    <section className="atlas-section" id="atlas" aria-label="Interactive hip-hop atlas"><div className="atlas-toolbar"><div className="view-title"><span className="section-number">01</span><h2>{french ? "EXPLORER L’ATLAS" : "EXPLORE THE ATLAS"}</h2><span className="live-label"><span /> SOURCE-LED MAP</span></div><div className="map-tools"><label className="search-field"><Search size={14} /><input aria-label="Search city or country" placeholder="Find a city or country" value={search} onChange={(event) => setSearch(event.target.value)} /></label><span className="map-tools-divider" /><button className="map-tool-button"><SlidersHorizontal size={14} /> <span>{french ? "FILTRES" : "FILTERS"}</span></button></div></div>
+    <section className="atlas-section" id="atlas" aria-label="Interactive hip-hop atlas"><div className="atlas-toolbar"><div className="view-title"><span className="section-number">01</span><h2>{french ? "EXPLORER L’ATLAS" : "EXPLORE THE ATLAS"}</h2><span className="live-label"><span /> SOURCE-LED MAP</span></div><div className="map-tools"><button type="button" className="language-switch" onClick={() => setInterfaceLanguage(french ? "en" : "fr")} aria-label="Switch interface language"><Globe2 size={14} /> {french ? "FR" : "EN"}<ChevronDown size={12} /></button><label className="search-field"><Search size={14} /><input aria-label="Search city or country" placeholder="Find a city or country" value={search} onChange={(event) => setSearch(event.target.value)} /></label><span className="map-tools-divider" /><button className="map-tool-button"><SlidersHorizontal size={14} /> <span>{french ? "FILTRES" : "FILTERS"}</span></button></div></div>
       <div className="atlas-layout"><div className="map-column"><div className="filter-bar" role="group" aria-label="Filter by language"><span className="filter-label">{french ? "SCÈNES PAR LANGUE" : "SCENES BY LANGUAGE"}</span><div className="filter-options">{languageFilters.map((item) => <button key={item} onClick={() => selectLanguage(item)} className={`filter-chip${language === item ? " selected" : ""}`} style={language === item ? { "--accent": accentByLanguage[item] } as React.CSSProperties : undefined} aria-pressed={language === item}>{item === "All" ? (french ? "Toutes" : "All scenes") : item}</button>)}</div><span className="scene-count">{formatCount(visibleScenes.length)} <span>CITY RECORDS</span></span></div>
         <div className="map-layer-tabs" role="group" aria-label="Map layer"><button className={mapLayer === "scenes" ? "layer-active" : ""} onClick={() => setMapLayer("scenes")} aria-pressed={mapLayer === "scenes"}>AFRICAN SCENES</button><button className={mapLayer === "diaspora" ? "layer-active" : ""} onClick={() => setMapLayer("diaspora")} aria-pressed={mapLayer === "diaspora"}>DIASPORA LINKS <span>{diasporaRoutes.length}</span></button></div>
         <div className="map-frame"><MapCanvas visibleScenes={visibleScenes} selected={selected} onSelect={handleSelect} accent={accent} zoom={zoom} setZoom={setZoom} layer={mapLayer} routes={activeRoutes} /><div className="map-top-label"><span className="map-live"><i /> INTERACTIVE ATLAS</span><span>ATLANTIC&nbsp; / &nbsp;WEST&nbsp; / &nbsp;EAST&nbsp; / &nbsp;SOUTHERN AFRICA</span></div><div className="map-legend"><span><i style={{ background: accent }} /> {language === "All" ? "AFRICAN HIP-HOP" : `${language.toUpperCase()} SCENES`}</span><span className="legend-divider" />{visibleScenes.length} LOCATIONS</div><button className="map-compass" aria-label="Compass"><span>N</span><Compass size={17} /></button>{mapLayer === "diaspora" && activeRoutes.length === 0 && <div className="diaspora-empty">No sourced connections for this scene yet.</div>}</div>
@@ -403,10 +400,5 @@ export function HipHopAtlas({ entryCards }: { entryCards?: React.ReactNode }) {
       <SubstackSubscribe title="Subscribe to Transatlantic West Africa on Substack" className="substack-embed-newsletter" />
     </section>
     <SiteFooter />
-    <nav className="legal-nav" aria-label="Standards and corrections">
-      <Link href="/standards">STANDARDS</Link>
-      <Link href="/corrections">CORRECTIONS</Link>
-      <Link href="/takedown">REPORT A PROBLEM</Link>
-    </nav>
   </main>
 }

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, AudioLines } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { SiteFooter } from "@/components/site-footer"
 
 export const metadata = {
@@ -27,10 +27,6 @@ const standards = [
 
 export default function AboutMethodPage() {
   return <main className="method-page">
-    <header className="method-header">
-      <Link className="brand" href="/" aria-label="Transatlantic Africa home"><span className="brand-mark"><AudioLines size={18} /></span><span>TRANSATLANTIC <span className="brand-soft">AFRICA</span></span><span className="brand-period">.</span></Link>
-      <Link href="/" className="method-back"><ArrowLeft size={14} /> BACK TO THE ATLAS</Link>
-    </header>
     <section className="method-hero">
       <p className="kicker"><span className="live-dot" /> ABOUT THE PROJECT</p>
       <h1>A living record.<br /><em>Always in dialogue.</em></h1>

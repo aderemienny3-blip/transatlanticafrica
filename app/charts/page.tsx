@@ -1,5 +1,3 @@
-import Link from "next/link"
-import { ArrowLeft, AudioLines } from "lucide-react"
 import { SiteFooter } from "@/components/site-footer"
 import { ChartBoard } from "@/components/charts/ChartBoard"
 import type { ChartData } from "@/components/charts/types"
@@ -29,10 +27,6 @@ async function loadChart(): Promise<ChartData> {
 export default async function ChartsPage() {
   const chart = await loadChart()
   return <main className="method-page">
-    <header className="method-header">
-      <Link className="brand" href="/" aria-label="Transatlantic Africa home"><span className="brand-mark"><AudioLines size={18} /></span><span>TRANSATLANTIC <span className="brand-soft">AFRICA</span></span><span className="brand-period">.</span></Link>
-      <Link href="/" className="method-back"><ArrowLeft size={14} /> BACK TO THE ATLAS</Link>
-    </header>
     <section className="method-hero">
       <p className="kicker"><span className="live-dot" /> THE CHART</p>
       <h1>Ranked in the open.<br /><em>Every score explained.</em></h1>

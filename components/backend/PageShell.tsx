@@ -1,15 +1,9 @@
-import Link from "next/link"
-import { ArrowLeft, AudioLines } from "lucide-react"
 import { SiteFooter } from "@/components/site-footer"
 import "@/components/charts/charts.css"
 import "./backend.css"
 
 export function PageShell({ kicker, title, lead, children }: { kicker: string; title: React.ReactNode; lead?: string; children: React.ReactNode }) {
   return <main className="method-page">
-    <header className="method-header">
-      <Link className="brand" href="/" aria-label="Transatlantic Africa home"><span className="brand-mark"><AudioLines size={18} /></span><span>TRANSATLANTIC <span className="brand-soft">AFRICA</span></span><span className="brand-period">.</span></Link>
-      <Link href="/" className="method-back"><ArrowLeft size={14} /> BACK TO THE ATLAS</Link>
-    </header>
     <section className="method-hero">
       <p className="kicker"><span className="live-dot" /> {kicker}</p>
       <h1>{title}</h1>
