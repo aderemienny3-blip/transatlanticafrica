@@ -1,22 +1,47 @@
+
 [
   {
     "name": "Positive Black Soul",
     "country": "Senegal",
     "city": "Dakar",
     "sceneCity": "Dakar",
-    "languagesRappedIn": ["Wolof"],
+    "languagesRappedIn": [
+      "Wolof"
+    ],
     "yearsActive": "Formed in 1989; reunited in 2009 and 2014",
     "bio": "Dakar duo Didier Awadi and Doug E. Tee brought their rival groups together in 1989. RFI documents their international tours, their 2003 New York/Paris/Dakar release with KRS-One, and their 2014 return as a duo.",
     "keyReleases": [
-      { "title": "Boul Falé", "year": 1994 },
-      { "title": "Run Cool", "year": 2001 },
-      { "title": "New York/Paris/Dakar", "year": 2003 },
-      { "title": "PBS25", "year": 2014 }
+      {
+        "title": "Boul Falé",
+        "year": 1994
+      },
+      {
+        "title": "Run Cool",
+        "year": 2001
+      },
+      {
+        "title": "New York/Paris/Dakar",
+        "year": 2003
+      },
+      {
+        "title": "PBS25",
+        "year": 2014
+      }
     ],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
     "sources": [
-      { "title": "RFI Musique — Positive Black Soul", "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul" },
-      { "title": "Frank Bessem’s Musiques d’Afrique — Positive Black Soul", "url": "https://www.musiques-afrique.net/senegal/art-pbs.html" }
+      {
+        "title": "RFI Musique — Positive Black Soul",
+        "url": "https://www.rfi.fr/fr/musique/20201009-positive-black-soul"
+      },
+      {
+        "title": "Frank Bessem’s Musiques d’Afrique — Positive Black Soul",
+        "url": "https://www.musiques-afrique.net/senegal/art-pbs.html"
+      }
     ],
     "status": "verified",
     "lastChecked": "2026-11-14"
@@ -30,8 +55,17 @@
     "yearsActive": null,
     "bio": "A 2010 RFI profile documents the Senegalese group’s development.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "RFI Musique — Daara J s’épanouit", "url": "https://musique.rfi.fr/musique/20100527-daara-j-sepanouit.html" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "RFI Musique — Daara J s’épanouit",
+        "url": "https://musique.rfi.fr/musique/20100527-daara-j-sepanouit.html"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -43,9 +77,23 @@
     "languagesRappedIn": [],
     "yearsActive": null,
     "bio": "In an RFI interview, Senegalese rapper Nix discussed his album Excuse My Wolof 2: The Ñuulest.",
-    "keyReleases": [{ "title": "Excuse My Wolof 2: The Ñuulest", "year": 2018 }],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "RFI Musique — Nix, Excuse My Wolof 2: The Ñuulest", "url": "https://musique.rfi.fr/rap/20180926-nix-excuse-my-wolof-the-nuulest.html" }],
+    "keyReleases": [
+      {
+        "title": "Excuse My Wolof 2: The Ñuulest",
+        "year": 2018
+      }
+    ],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "RFI Musique — Nix, Excuse My Wolof 2: The Ñuulest",
+        "url": "https://musique.rfi.fr/rap/20180926-nix-excuse-my-wolof-the-nuulest.html"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -58,8 +106,17 @@
     "yearsActive": null,
     "bio": "A Leral interview discusses Xuman and the Journal Rappé.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "Leral — Entretien avec Xuman autour du Journal rappé", "url": "https://www.leral.net/Entretien-Referendum-attentats-de-Cote-d-Ivoire-politique-nationale-Journal-rappe-avec-Xuman_a167727.html" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "Leral — Entretien avec Xuman autour du Journal rappé",
+        "url": "https://www.leral.net/Entretien-Referendum-attentats-de-Cote-d-Ivoire-politique-nationale-Journal-rappe-avec-Xuman_a167727.html"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -72,8 +129,17 @@
     "yearsActive": null,
     "bio": "In a 2013 interview, Fou Malade discussed Bat’Haillons Blin-D, Y’en a marre, and the Guédiawaye Hip Hop center.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "Leral — Entretien avec Fou Malade", "url": "https://www.leral.net/Entretien-avec-Fou-Malade-L-emprisonnement-de-Karim-Wade-est-une-demande-sociale_a83040.html" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "Leral — Entretien avec Fou Malade",
+        "url": "https://www.leral.net/Entretien-avec-Fou-Malade-L-emprisonnement-de-Karim-Wade-est-une-demande-sociale_a83040.html"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -82,14 +148,32 @@
     "country": "Nigeria",
     "city": "Lagos",
     "sceneCity": "Lagos",
-    "languagesRappedIn": ["Yoruba", "English"],
+    "languagesRappedIn": [
+      "Yoruba",
+      "English"
+    ],
     "yearsActive": null,
     "bio": "Raised in Bariga, Olamide’s 2010 breakout “Eni Duro” helped bring Yoruba-led rap from mainland Lagos into wider Nigerian pop conversations.",
-    "keyReleases": [{ "title": "Eni Duro", "year": 2010 }],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
+    "keyReleases": [
+      {
+        "title": "Eni Duro",
+        "year": 2010
+      }
+    ],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
     "sources": [
-      { "title": "The Guardian — Olamide: people have a very limited understanding of the ghetto", "url": "https://www.theguardian.com/music/2021/jun/16/nigerian-rapper-olamide-people-have-a-very-limited-understanding-of-the-ghetto" },
-      { "title": "Wikipedia — Olamide", "url": "https://en.wikipedia.org/wiki/Olamide" }
+      {
+        "title": "The Guardian — Olamide: people have a very limited understanding of the ghetto",
+        "url": "https://www.theguardian.com/music/2021/jun/16/nigerian-rapper-olamide-people-have-a-very-limited-understanding-of-the-ghetto"
+      },
+      {
+        "title": "Wikipedia — Olamide",
+        "url": "https://en.wikipedia.org/wiki/Olamide"
+      }
     ],
     "status": "verified",
     "lastChecked": "2026-11-18"
@@ -103,10 +187,20 @@
     "yearsActive": null,
     "bio": "BBC coverage credits Reggie Rockstone with helping popularize hiplife after returning to Ghana in 1994.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
     "sources": [
-      { "title": "BBC News — Hiplife: Ghana's hip-hop generation", "url": "http://news.bbc.co.uk/2/hi/africa/3241007.stm" },
-      { "title": "GhanaWeb — Reggie Rockstone profile", "url": "https://www.ghanaweb.com/person/Reggie-Rockstone-351" }
+      {
+        "title": "BBC News — Hiplife: Ghana's hip-hop generation",
+        "url": "http://news.bbc.co.uk/2/hi/africa/3241007.stm"
+      },
+      {
+        "title": "GhanaWeb — Reggie Rockstone profile",
+        "url": "https://www.ghanaweb.com/person/Reggie-Rockstone-351"
+      }
     ],
     "status": "verified",
     "lastChecked": "2026-11-14"
@@ -119,8 +213,17 @@
     "yearsActive": null,
     "bio": "BBC World Service featured Ghanaian rapper Sarkodie in an episode of This Is Africa.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "BBC World Service — This Is Africa: Sarkodie", "url": "https://www.bbc.co.uk/programmes/w3ct8td6" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "BBC World Service — This Is Africa: Sarkodie",
+        "url": "https://www.bbc.co.uk/programmes/w3ct8td6"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -133,8 +236,17 @@
     "yearsActive": null,
     "bio": "An OkayAfrica interview covers Nasty C’s forthcoming Def Jam debut and his work from Johannesburg during lockdown.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "OkayAfrica — Nasty C on his forthcoming Def Jam debut", "url": "https://www.okayafrica.com/interview-nasty-c-on-his-forthcoming-def-jam-debut-zulu-man-with-some-power/171054" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "OkayAfrica — Nasty C on his forthcoming Def Jam debut",
+        "url": "https://www.okayafrica.com/interview-nasty-c-on-his-forthcoming-def-jam-debut-zulu-man-with-some-power/171054"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -147,8 +259,17 @@
     "yearsActive": null,
     "bio": "A BBC World Service profile discusses Octopizzo’s background in Kibera.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "BBC World Service — Octopizzo discusses growing up in Kibera", "url": "https://www.bbc.co.uk/programmes/p0217krt" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "BBC World Service — Octopizzo discusses growing up in Kibera",
+        "url": "https://www.bbc.co.uk/programmes/p0217krt"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -161,8 +282,17 @@
     "yearsActive": null,
     "bio": "The BBC’s overview of African hip-hop discusses the group’s place in Kenya’s scene.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "BBC News — African hip-hop: culture and identity", "url": "http://news.bbc.co.uk/2/hi/in_depth/8286310.stm" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "BBC News — African hip-hop: culture and identity",
+        "url": "http://news.bbc.co.uk/2/hi/in_depth/8286310.stm"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -171,14 +301,26 @@
     "country": "Nigeria",
     "city": "Lagos",
     "sceneCity": "Lagos",
-    "languagesRappedIn": ["English"],
+    "languagesRappedIn": [
+      "English"
+    ],
     "yearsActive": null,
     "bio": "Born in Lagos, Falz pairs rap with comic performance and broken-English delivery; his work also spans acting.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
     "sources": [
-      { "title": "Guardian Life — Behind Falz the Bahd Guy", "url": "https://guardian.ng/life/on-the-cover/behind-falz-the-bahd-guy/" },
-      { "title": "Wikipedia — Falz", "url": "https://en.wikipedia.org/wiki/Falz" }
+      {
+        "title": "Guardian Life — Behind Falz the Bahd Guy",
+        "url": "https://guardian.ng/life/on-the-cover/behind-falz-the-bahd-guy/"
+      },
+      {
+        "title": "Wikipedia — Falz",
+        "url": "https://en.wikipedia.org/wiki/Falz"
+      }
     ],
     "status": "verified",
     "lastChecked": "2026-11-18"
@@ -192,8 +334,17 @@
     "yearsActive": null,
     "bio": "Time Out Accra published an interview with Ghanaian rapper M.anifest.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "Time Out Accra — Interview: M.anifest", "url": "https://www.timeout.com/accra/music/interview-m-anifest" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "Time Out Accra — Interview: M.anifest",
+        "url": "https://www.timeout.com/accra/music/interview-m-anifest"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
   },
@@ -206,9 +357,45 @@
     "yearsActive": null,
     "bio": "GQ South Africa interviewed Kwesta about his roots in Katlehong.",
     "keyReleases": [],
-    "officialLinks": { "spotify": null, "youtube": null, "audiomack": null },
-    "sources": [{ "title": "GQ South Africa — The one Kwesta interview you need to read", "url": "https://gq.co.za/culture/entertainment/2018-07-03-the-one-kwesta-interview-you-need-to-read/" }],
+    "officialLinks": {
+      "spotify": null,
+      "youtube": null,
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "GQ South Africa — The one Kwesta interview you need to read",
+        "url": "https://gq.co.za/culture/entertainment/2018-07-03-the-one-kwesta-interview-you-need-to-read/"
+      }
+    ],
     "status": "draft",
     "lastChecked": "2026-11-14"
+  },
+  {
+    "name": "MOHZIX",
+    "country": "Nigeria",
+    "city": "Port Harcourt",
+    "sceneCity": "Port Harcourt",
+    "languagesRappedIn": [],
+    "yearsActive": null,
+    "bio": "Port Harcourt rapper with ROG Music Africa, featured on the Rose of Life EP (2020) and on Andydahboss’s single “How?”.",
+    "keyReleases": [],
+    "officialLinks": {
+      "spotify": "https://open.spotify.com/artist/3Q14yiM6clVZIBRX3faMtg",
+      "youtube": "https://www.youtube.com/@MohzixOfficial",
+      "audiomack": null
+    },
+    "sources": [
+      {
+        "title": "NotJustOK — ROG Music Africa presents Rose of Life EP by Mohzix",
+        "url": "https://notjustok.com/songs/videos/the-epiphany-rose-of-life-due-presents-the-visuals-to/"
+      },
+      {
+        "title": "Leadership — Andydahboss features Mohzix on new single “How?”",
+        "url": "https://leadership.ng/andydahboss-feature-mohzix-on-new-single-how"
+      }
+    ],
+    "status": "verified",
+    "lastChecked": "2026-12-09"
   }
 ]
