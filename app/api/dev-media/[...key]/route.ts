@@ -5,7 +5,7 @@ import { LocalStorage, getStorage } from "@/server/storage"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-const TYPES: Record<string, string> = { ".m3u8": "application/vnd.apple.mpegurl", ".ts": "video/mp2t", ".jpg": "image/jpeg", ".vtt": "text/vtt; charset=utf-8" }
+const TYPES: Record<string, string> = { ".m3u8": "application/vnd.apple.mpegurl", ".ts": "video/mp2t", ".jpg": "image/jpeg", ".vtt": "text/vtt; charset=utf-8", ".pdf": "application/pdf" }
 
 // Development only: serves files (with Range support) from local storage.
 export async function GET(req: Request, ctx: { params: Promise<{ key: string[] }> }) {

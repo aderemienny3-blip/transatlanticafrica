@@ -9,7 +9,7 @@ export const PUT = handle(async (req: Request, ctx: { params: Promise<{ key: str
   const s = getStorage()
   if (process.env.NODE_ENV === "production" || !(s instanceof LocalStorage)) throw new HttpError(404, "Not found")
   const key = (await ctx.params).key.join("/")
-  if (!key.startsWith("sources/")) throw new HttpError(403, "Uploads only")
+  if (!key.startsWith("sources/") && !key.startsWith("issues/")) throw new HttpError(403, "Uploads only")
   const n = await s.writeStream(key, req.body, maxUploadBytes())
   return json({ ok: true, bytes: n })
 })
