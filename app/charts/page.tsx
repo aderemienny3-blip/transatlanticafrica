@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, AudioLines } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { SiteFooter } from "@/components/site-footer"
 import { ChartBoard } from "@/components/charts/ChartBoard"
 import type { ChartData } from "@/components/charts/types"
@@ -29,17 +29,19 @@ async function loadChart(): Promise<ChartData> {
 export default async function ChartsPage() {
   const chart = await loadChart()
   return <main className="method-page">
-    <header className="method-header">
-      <Link className="brand" href="/" aria-label="Transatlantic Africa home"><span className="brand-mark"><AudioLines size={18} /></span><span>TRANSATLANTIC <span className="brand-soft">AFRICA</span></span><span className="brand-period">.</span></Link>
-      <Link href="/" className="method-back"><ArrowLeft size={14} /> BACK TO THE ATLAS</Link>
-    </header>
     <section className="method-hero">
       <p className="kicker"><span className="live-dot" /> THE CHART</p>
       <h1>Ranked in the open.<br /><em>Every score explained.</em></h1>
       <p className="method-lead">A chart is only worth reading if you can see how it was made. Each artist is scored on reach, momentum, live work, press and how well they are documented in the archive, and every score carries a confidence rating.</p>
     </section>
     <section className="method-content">
-      <ChartBoard chart={chart} method={methodology} />
+      {chart.entries.length > 0
+        ? <ChartBoard chart={chart} method={methodology} />
+        : <section className="chart-empty" aria-labelledby="chart-empty-title">
+          <h2 id="chart-empty-title">No chart is published yet.</h2>
+          <p>No reach data has been loaded for this period yet. The chart appears once signal data is imported.</p>
+          <Link className="status-action" href="/standards">Read our standards <ArrowUpRight size={13} aria-hidden="true" /></Link>
+        </section>}
     </section>
     <SiteFooter />
   </main>

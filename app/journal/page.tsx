@@ -1,5 +1,4 @@
-import Link from "next/link"
-import { ArrowUpRight, AudioLines } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { SiteFooter } from "@/components/site-footer"
 import { getSubstackFeed } from "@/lib/substack"
 
@@ -23,10 +22,6 @@ export default async function JournalPage() {
   const feed = await getSubstackFeed()
 
   return <main className="atlas-shell journal-shell">
-    <header className="journal-header">
-      <Link className="brand" href="/" aria-label="Transatlantic Africa home"><span className="brand-mark"><AudioLines size={18} /></span><span>TRANSATLANTIC <span className="brand-soft">AFRICA</span></span><span className="brand-period">.</span></Link>
-      <nav className="journal-nav" aria-label="Journal navigation"><Link href="/">THE ATLAS</Link><Link href="/journal" aria-current="page">JOURNAL</Link></nav>
-    </header>
 
     <section className="journal-hero" aria-labelledby="journal-title">
       <p className="kicker"><span className="live-dot" /> NOTES FROM THE PUBLICATION</p>

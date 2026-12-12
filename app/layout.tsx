@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { SiteNav } from '@/components/site-nav'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
@@ -57,6 +58,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <SiteNav />
         <div id="main-content" tabIndex={-1}>{children}</div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

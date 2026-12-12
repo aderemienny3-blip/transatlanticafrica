@@ -1,5 +1,5 @@
-import { LoadingState } from "@/components/status-state"
+import { SkeletonGrid } from "@/components/status-state"
 
 export default function MagazineLoading() {
-  return <LoadingState title="Loading articles." />
+  return <SkeletonGrid title="Loading articles." count={4} />
 }

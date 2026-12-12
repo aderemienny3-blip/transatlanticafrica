@@ -10,8 +10,8 @@ export const metadata = { title: "Watch | Transatlantic Africa", description: "V
 
 export default async function WatchPage({ searchParams }: { searchParams: Promise<{ q?: string; sort?: string }> }) {
   const { q = "", sort = "new" } = await searchParams
-  let videos: any[] = [], live: any[] = []
-  try { const sql = db(); [videos, live] = await Promise.all([listVideos(sql, { q, sort }), listPublicLive(sql)]) } catch { /* no database: show empty states */ }
+  const sql = db()
+  const [videos, live] = await Promise.all([listVideos(sql, { q, sort }), listPublicLive(sql).catch(() => [])])
   const tab = (s: string, label: string) => <Link href={`/watch?${new URLSearchParams({ ...(q ? { q } : {}), sort: s })}`} aria-current={sort === s}>{label}</Link>
   return <PageShell kicker="WATCH" title={<>Only with<br /><em>permission.</em></>} lead="Every video here is published with the artist's written consent and cleared rights. If consent is withdrawn, it comes down.">
     {live.length > 0 && <>

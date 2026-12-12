@@ -1,5 +1,5 @@
-import { LoadingState } from "@/components/status-state"
+import { SkeletonGrid } from "@/components/status-state"
 
 export default function WatchLoading() {
-  return <LoadingState title="Loading videos." />
+  return <SkeletonGrid title="Loading videos." />
 }

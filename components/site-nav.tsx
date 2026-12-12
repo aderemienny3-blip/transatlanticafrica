@@ -2,18 +2,18 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useId, useState, type KeyboardEvent, type ReactNode } from "react"
+import { useId, useState, type KeyboardEvent } from "react"
 import { AudioLines, Menu, X } from "lucide-react"
 
-type NavItem = { href: string; label: string; frenchLabel?: string }
+type NavItem = { href: string; label: string }
 
 const primaryLinks: NavItem[] = [
-  { href: "/", label: "ATLAS", frenchLabel: "L’ATLAS" },
+  { href: "/", label: "MAP" },
   { href: "/charts", label: "CHART" },
   { href: "/watch", label: "WATCH" },
   { href: "/magazine", label: "MAGAZINE" },
-  { href: "/journal", label: "JOURNAL" },
-  { href: "/submit", label: "SUBMIT", frenchLabel: "PROPOSER" },
+  { href: "/submit", label: "SUBMIT" },
+  { href: "/standards", label: "STANDARDS" },
 ]
 
 const accountLinks: NavItem[] = [
@@ -21,16 +21,11 @@ const accountLinks: NavItem[] = [
   { href: "/account", label: "ACCOUNT" },
 ]
 
-type SiteNavProps = {
-  actions?: ReactNode
-  french?: boolean
-}
-
 function isActivePath(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SiteNav({ actions, french = false }: SiteNavProps) {
+export function SiteNav() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
@@ -39,13 +34,12 @@ export function SiteNav({ actions, french = false }: SiteNavProps) {
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape") closeMenu()
   }
-
-  const renderLink = (item: NavItem, onNavigate?: () => void) => {
-    const active = isActivePath(pathname, item.href)
-    return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} onClick={onNavigate}>
-      {(french && item.frenchLabel) || item.label}
-    </Link>
-  }
+  const renderLink = (item: NavItem, onNavigate?: () => void) => <Link
+    key={item.href}
+    href={item.href}
+    aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+    onClick={onNavigate}
+  >{item.label}</Link>
 
   return <header className="topbar" onKeyDown={handleKeyDown}>
     <Link className="brand" href="/" aria-label="Transatlantic Africa home">
@@ -55,7 +49,6 @@ export function SiteNav({ actions, french = false }: SiteNavProps) {
     </Link>
     <nav className="main-nav" aria-label="Main navigation">{primaryLinks.map((item) => renderLink(item))}</nav>
     <div className="top-actions">
-      {actions}
       <nav className="account-nav" aria-label="Account navigation">{accountLinks.map((item) => renderLink(item))}</nav>
       <button
         type="button"
