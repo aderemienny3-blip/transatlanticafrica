@@ -23,6 +23,27 @@
         { "id": "O3.1", "text": "Public submissions received", "metric": "community.submissions.total", "op": ">=", "target": 50 },
         { "id": "O3.2", "text": "Submissions waiting for review (keep low)", "metric": "community.submissions.pending", "op": "<=", "target": 10 }
       ]
+    },
+    {
+      "id": "O4", "title": "Publish original cultural analysis", "unit": "archive",
+      "keyResults": [
+        { "id": "O4.1", "text": "Articles published (each sourced and reviewed)", "metric": "editorial.articles.published", "op": ">=", "target": 12 },
+        { "id": "O4.2", "text": "Magazine issues published", "metric": "editorial.issues.published", "op": ">=", "target": 1 }
+      ]
+    },
+    {
+      "id": "O5", "title": "Run a reliable submission process", "unit": "archive",
+      "keyResults": [
+        { "id": "O5.1", "text": "Music submissions received", "metric": "community.music.total", "op": ">=", "target": 25 },
+        { "id": "O5.2", "text": "Music submissions waiting for review (keep low)", "metric": "community.music.pending", "op": "<=", "target": 10 }
+      ]
+    },
+    {
+      "id": "O6", "title": "Build a searchable archive of artists and music", "unit": "archive",
+      "keyResults": [
+        { "id": "O6.1", "text": "Verified releases in the archive", "metric": "archive.releases.verified", "op": ">=", "target": 25 },
+        { "id": "O6.2", "text": "Releases recorded (draft or verified)", "metric": "archive.releases.total", "op": ">=", "target": 50 }
+      ]
     }
   ]
 }

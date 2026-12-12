@@ -8,6 +8,9 @@ export const METRIC_IDS = [
   'archive.artists.failing', 'archive.sources', 'archive.timeline',
   'chart.published.count', 'chart.published.consecutive', 'chart.live.synthetic', 'chart.signalFiles',
   'community.submissions.total', 'community.submissions.pending',
+  'community.music.total', 'community.music.pending',
+  'archive.releases.total', 'archive.releases.verified',
+  'editorial.articles.published', 'editorial.issues.published',
 ];
 
 export function nextPeriod(p) {
@@ -60,7 +63,15 @@ export async function dbMetrics(url = process.env.DATABASE_URL || process.env.PO
     sql = postgres(url, { max: 1, prepare: false, connect_timeout: 8, onnotice: () => {} });
     const [s] = await sql`select count(*)::int total, count(*) filter (where status = 'pending')::int pending from editorial.submissions`;
     const runs = await sql`select distinct period from data.chart_runs`;
-    return { submissionsTotal: s.total, submissionsPending: s.pending, periods: runs.map((r) => String(r.period).trim()) };
+    // Newer tables: each is read on its own so a database that has not been migrated yet still reports the older numbers.
+    const optional = async (query) => { try { return (await query)[0]; } catch { return null; } };
+    const music = await optional(sql`select count(*)::int total, count(*) filter (where status = 'pending')::int pending from editorial.music_submissions`);
+    const rel = await optional(sql`select count(*)::int total, count(*) filter (where status = 'verified')::int verified from data.releases`);
+    const art = await optional(sql`select count(*)::int n from editorial.articles where status = 'published'`);
+    const iss = await optional(sql`select count(*)::int n from editorial.issues where status = 'published'`);
+    return { submissionsTotal: s.total, submissionsPending: s.pending, periods: runs.map((r) => String(r.period).trim()),
+      musicTotal: music?.total ?? null, musicPending: music?.pending ?? null, releasesTotal: rel?.total ?? null, releasesVerified: rel?.verified ?? null,
+      articlesPublished: art?.n ?? null, issuesPublished: iss?.n ?? null };
   } catch {
     return null;
   } finally {
@@ -77,6 +88,10 @@ export async function collectMetrics({ root = '.', db = true } = {}) {
       sources.database = true;
       values['community.submissions.total'] = d.submissionsTotal;
       values['community.submissions.pending'] = d.submissionsPending;
+      const put = (id, v) => { if (v !== null && v !== undefined) values[id] = v; };
+      put('community.music.total', d.musicTotal); put('community.music.pending', d.musicPending);
+      put('archive.releases.total', d.releasesTotal); put('archive.releases.verified', d.releasesVerified);
+      put('editorial.articles.published', d.articlesPublished); put('editorial.issues.published', d.issuesPublished);
       const all = [...periods, ...d.periods];
       values['chart.published.count'] = new Set(all).size;
       values['chart.published.consecutive'] = consecutiveEndingLatest(all);

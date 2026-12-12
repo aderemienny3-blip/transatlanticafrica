@@ -39,3 +39,9 @@ revenue-model-output.csv
 .backup-platform/
 .env.local
 .env.worker
+# installer leftovers and local dev files
+install-*.mjs
+*.bak
+package.scripts*.json
+gitignore*.append.txt
+merge-scripts.mjs

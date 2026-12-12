@@ -1,4 +1,0 @@
-
-# engine output (the permanent published charts in data/charts/history ARE committed)
-/examples/out/
-revenue-model-output.csv
